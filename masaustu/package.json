@@ -1,0 +1,67 @@
+{
+  "name": "barkodlu-satis",
+  "productName": "Barkodlu Satis",
+  "version": "1.0.0",
+  "description": "Çok şubeli barkodlu hızlı satış programı",
+  "author": "Barkodlu Satis",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:sunucu": "node --test test/sunucu.e2e.js",
+    "derle": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "tr.barkodlusatis.kasa",
+    "directories": {
+      "output": "cikti",
+      "buildResources": "kaynak"
+    },
+    "files": [
+      "src/**/*",
+      "marka.json",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "kaynak/cekmece.ps1",
+        "to": "cekmece.ps1"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "kaynak/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "artifactName": "BarkodluSatis-Kurulum-${version}.${ext}"
+    },
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "publish": {
+      "provider": "generic",
+      "url": "https://sunucu-adresi.invalid/guncelleme"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "overrides": {
+    "semver": "7.8.6"
+  }
+}

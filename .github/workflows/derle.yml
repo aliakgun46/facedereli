@@ -1,0 +1,26 @@
+name: Test ve Windows kurulum dosyası
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: masaustu } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run derle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kurulum
+          path: |
+            masaustu/cikti/*.exe
+            masaustu/cikti/*.blockmap
+            masaustu/cikti/latest.yml

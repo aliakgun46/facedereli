@@ -1,0 +1,73 @@
+CREATE TABLE ayarlar (k VARCHAR(40) PRIMARY KEY, v VARCHAR(500) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE isletmeler (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, ad VARCHAR(150) NOT NULL, telefon VARCHAR(30) NOT NULL DEFAULT '', adres VARCHAR(250) NOT NULL DEFAULT '',
+  fis_notu VARCHAR(200) NOT NULL DEFAULT '', lisans CHAR(24) CHARACTER SET ascii NOT NULL UNIQUE, lisans_bitis DATE NOT NULL, max_cihaz SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  aktif TINYINT(1) NOT NULL DEFAULT 1, rev BIGINT UNSIGNED NOT NULL DEFAULT 0, olusturma DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE subeler (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, ad VARCHAR(100) NOT NULL, aktif TINYINT(1) NOT NULL DEFAULT 1,
+  FOREIGN KEY (isletme_id) REFERENCES isletmeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE kullanicilar (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NULL, ad VARCHAR(100) NOT NULL, kullanici_adi VARCHAR(60) NOT NULL UNIQUE, sifre_hash VARCHAR(255) NULL,
+  pin_hash VARCHAR(200) NULL, rol ENUM('super','yonetici','kasiyer') NOT NULL, izinler VARCHAR(100) NOT NULL DEFAULT '', silindi TINYINT(1) NOT NULL DEFAULT 0, rev BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  KEY ix_rev (isletme_id, rev), FOREIGN KEY (isletme_id) REFERENCES isletmeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE cihazlar (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, ad VARCHAR(100) NOT NULL, token_hash CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
+  surum VARCHAR(20) NOT NULL DEFAULT '', son_gorulme DATETIME NULL, aktif TINYINT(1) NOT NULL DEFAULT 1,
+  FOREIGN KEY (isletme_id) REFERENCES isletmeler(id), FOREIGN KEY (sube_id) REFERENCES subeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE gruplar (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, ad VARCHAR(60) NOT NULL, sira INT NOT NULL DEFAULT 0, silindi TINYINT(1) NOT NULL DEFAULT 0, rev BIGINT UNSIGNED NOT NULL,
+  KEY ix_rev (isletme_id, rev), FOREIGN KEY (isletme_id) REFERENCES isletmeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE urunler (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, stok_kodu VARCHAR(40) NOT NULL DEFAULT '', barkod VARCHAR(40) NOT NULL DEFAULT '', ad VARCHAR(150) NOT NULL,
+  grup_id CHAR(36) CHARACTER SET ascii NULL, birim ENUM('ADET','KG') NOT NULL DEFAULT 'ADET', alis BIGINT NOT NULL DEFAULT 0, satis BIGINT NOT NULL DEFAULT 0, kdv TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  hizli TINYINT(1) NOT NULL DEFAULT 0, resim MEDIUMTEXT CHARACTER SET ascii NULL, silindi TINYINT(1) NOT NULL DEFAULT 0, rev BIGINT UNSIGNED NOT NULL,
+  KEY ix_rev (isletme_id, rev), KEY ix_barkod (isletme_id, barkod), KEY ix_ad (isletme_id, ad), FOREIGN KEY (isletme_id) REFERENCES isletmeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE stoklar (
+  isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, urun_id CHAR(36) CHARACTER SET ascii NOT NULL, miktar BIGINT NOT NULL DEFAULT 0, rev BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (sube_id, urun_id), KEY ix_rev (sube_id, rev), FOREIGN KEY (sube_id) REFERENCES subeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE stok_hareketler (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, urun_id CHAR(36) CHARACTER SET ascii NOT NULL, miktar BIGINT NOT NULL,
+  tur VARCHAR(20) NOT NULL, aciklama VARCHAR(200) NOT NULL DEFAULT '', kullanici VARCHAR(100) NOT NULL DEFAULT '', tarih DATETIME NOT NULL,
+  KEY ix_urun (isletme_id, urun_id, tarih), FOREIGN KEY (sube_id) REFERENCES subeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE cariler (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, ad VARCHAR(150) NOT NULL, telefon VARCHAR(30) NOT NULL DEFAULT '', adres VARCHAR(250) NOT NULL DEFAULT '',
+  bakiye BIGINT NOT NULL DEFAULT 0, silindi TINYINT(1) NOT NULL DEFAULT 0, rev BIGINT UNSIGNED NOT NULL,
+  KEY ix_rev (isletme_id, rev), FOREIGN KEY (isletme_id) REFERENCES isletmeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE cari_hareketler (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, cari_id CHAR(36) CHARACTER SET ascii NOT NULL, tur ENUM('satis','iade','tahsilat') NOT NULL,
+  tutar BIGINT NOT NULL, odeme VARCHAR(20) NOT NULL DEFAULT '', aciklama VARCHAR(200) NOT NULL DEFAULT '', kullanici VARCHAR(100) NOT NULL DEFAULT '', tarih DATETIME NOT NULL,
+  KEY ix_cari (isletme_id, cari_id, tarih), KEY ix_tarih (isletme_id, tarih), FOREIGN KEY (cari_id) REFERENCES cariler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE satislar (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, cihaz_id INT UNSIGNED NOT NULL, no VARCHAR(30) NOT NULL, tarih DATETIME NOT NULL,
+  tur ENUM('satis','iade') NOT NULL, kasa SMALLINT UNSIGNED NOT NULL, kullanici VARCHAR(100) NOT NULL, cari_id CHAR(36) CHARACTER SET ascii NULL, ara BIGINT NOT NULL, iskonto BIGINT NOT NULL, toplam BIGINT NOT NULL,
+  KEY ix_tarih (isletme_id, tarih), FOREIGN KEY (sube_id) REFERENCES subeler(id), FOREIGN KEY (cihaz_id) REFERENCES cihazlar(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE satis_kalemler (
+  satis_id CHAR(36) CHARACTER SET ascii NOT NULL, sira SMALLINT UNSIGNED NOT NULL, urun_id CHAR(36) CHARACTER SET ascii NULL, barkod VARCHAR(40) NOT NULL, ad VARCHAR(150) NOT NULL, miktar BIGINT NOT NULL,
+  fiyat BIGINT NOT NULL, iskonto BIGINT NOT NULL, tutar BIGINT NOT NULL, kdv TINYINT UNSIGNED NOT NULL, PRIMARY KEY (satis_id, sira), KEY ix_urun (urun_id), FOREIGN KEY (satis_id) REFERENCES satislar(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE satis_odemeler (
+  satis_id CHAR(36) CHARACTER SET ascii NOT NULL, tur ENUM('nakit','kart','havale','veresiye') NOT NULL, tutar BIGINT NOT NULL, PRIMARY KEY (satis_id, tur), FOREIGN KEY (satis_id) REFERENCES satislar(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE giderler (
+  id CHAR(36) CHARACTER SET ascii PRIMARY KEY, isletme_id INT UNSIGNED NOT NULL, sube_id INT UNSIGNED NOT NULL, tarih DATETIME NOT NULL, aciklama VARCHAR(200) NOT NULL, tutar BIGINT NOT NULL,
+  odeme VARCHAR(20) NOT NULL, kullanici VARCHAR(100) NOT NULL, KEY ix_tarih (isletme_id, tarih), FOREIGN KEY (sube_id) REFERENCES subeler(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+CREATE TABLE islenen_olaylar (
+  isletme_id INT UNSIGNED NOT NULL, olay_id CHAR(36) CHARACTER SET ascii NOT NULL, zaman DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (isletme_id, olay_id)
+) ENGINE=InnoDB;
+CREATE TABLE denemeler (anahtar CHAR(64) CHARACTER SET ascii NOT NULL, zaman DATETIME NOT NULL, KEY ix_a (anahtar, zaman)) ENGINE=InnoDB;
+CREATE TABLE guvenlik_log (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, zaman DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, isletme_id INT UNSIGNED NULL, kullanici VARCHAR(100) NOT NULL, olay VARCHAR(250) NOT NULL, ip VARCHAR(45) NOT NULL, KEY ix_z (zaman)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+INSERT INTO ayarlar VALUES ('sema_surum', '1');

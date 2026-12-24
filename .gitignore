@@ -1,0 +1,8 @@
+node_modules/
+cikti/
+sunucu/inc/config.php
+sunucu/install/install.lock
+sunucu/logs/*.log
+sunucu/guncelleme/*.exe
+sunucu/guncelleme/*.blockmap
+sunucu/guncelleme/latest.yml

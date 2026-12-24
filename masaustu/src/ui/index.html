@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Barkodlu Satış</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="acilis" class="acilis" hidden></div>
+<div id="ana" hidden>
+  <aside class="sol">
+    <div class="odeme" id="odemeTuslari">
+      <button data-is="nakit">Nakit<br>[F2]</button><button data-is="kart">Kredi Kartı<br>[F3]</button><button data-is="havale">Havale<br>[F8]</button><button data-is="veresiye">Veresiye<br>[F4]</button>
+      <button data-is="odeme">Ödeme<br>[F7]</button><button data-is="satirIskonto">Ürüne<br>İskonto</button><button data-is="iskonto">İskonto<br>[F5]</button>
+    </div>
+    <section class="kunye"><h2>Kullanıcı Bilgileri</h2><dl><dt>Kullanıcı</dt><dd id="kKullanici"></dd><dt>Şube</dt><dd id="kSube"></dd><dt>Bağlantı</dt><dd id="kBaglanti"></dd></dl><button data-is="oturumKapat" class="ince">Kullanıcı değiştir</button><time id="saat"></time></section>
+  </aside>
+  <section class="satis">
+    <h2 id="musteriAd">PERAKENDE MÜŞTERİ</h2>
+    <div class="giris"><button data-is="musteri">Müşteri<br>Seçimi</button><label>Barkod Okutunuz<input id="barkod" autocomplete="off"></label><label class="mik">Ürün Miktarı<input id="miktar" inputmode="decimal" value="1" autocomplete="off"></label></div>
+    <div class="tutarlar"><div class="isk"><span>İskonto</span><output id="tIskonto">0,00</output></div><div class="top"><span>TL</span><output id="tToplam">0,00</output></div></div>
+    <div class="araclar"><button data-is="fiyat"><i data-i="fiyat"></i><span>Fiyat Değiştir [F9]</span></button><button data-is="sil"><i data-i="silgi"></i><span>Sil</span></button><button data-is="urunBul"><i data-i="ara"></i><span>Ürün Bul</span></button><button data-is="rapor"><i data-i="rapor"></i><span>Gün Sonu</span></button></div>
+    <p id="iadeSerit" class="iade" hidden>İADE ALINIYOR <button data-is="iade">Vazgeç</button></p>
+    <div class="sepet" id="sepetKutu" tabindex="-1"><table><thead><tr><th class="ok"></th><th>ÜRÜN ADI</th><th>MİKTAR</th><th>FİYAT</th><th>TUTAR</th></tr></thead><tbody id="sepet"></tbody></table></div>
+    <footer><span id="sepetAdet"></span><b id="sepetTop">0,00</b></footer>
+  </section>
+  <section class="orta">
+    <h2>Seçilen Kasa</h2><div class="kasalar" id="kasalar"></div>
+    <h2>Miktar Girişi Yap</h2><div class="takim" id="takim"></div>
+  </section>
+  <section class="hizli"><div class="gruplar"><h2>Menü Grupları</h2><div id="gruplar"></div></div><div class="urunler"><h2>Ürün Listesi</h2><div id="urunler"></div></div></section>
+  <nav class="alt">
+    <button data-is="stokEkle"><i data-i="arti"></i>Stok Ekle</button><button data-is="cariEkle"><i data-i="kisi"></i>Cari Ekle</button><button data-is="iade"><i data-i="iade"></i>İade Al [F6]</button><button data-is="tahsilat"><i data-i="para"></i>Tahsilat Yap</button>
+    <button data-is="fiyatGor"><i data-i="goz"></i>Fiyat Gör</button><button data-is="sayim"><i data-i="sayim"></i>Stok Sayım</button><button data-is="yazdir"><i data-i="yazici"></i>Yazdır</button><button data-is="cekmece"><i data-i="kasa"></i>Para Kasası Aç</button>
+    <button data-is="urunBul"><i data-i="ara"></i>Ürün Bul</button><button data-is="gider"><i data-i="kalem"></i>Günlük Giderler</button><button data-is="satisListesi"><i data-i="liste"></i>Satış Listesi</button><button data-is="ayarlar"><i data-i="ayar"></i>Ayarlar</button><button data-is="kapat"><i data-i="kapat"></i>Kapat</button>
+    <div class="marka"><img src="simge.png" alt=""><span id="markaAd"></span></div>
+  </nav>
+</div>
+<div id="bildirim" popover="manual" role="status"></div>
+<script src="../hesap.js"></script><script src="simgeler.js"></script><script src="pencere.js"></script><script src="satis.js"></script><script src="islemler.js"></script><script src="acilis.js"></script>
+</body>
+</html>
