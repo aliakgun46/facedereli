@@ -59,8 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $tamam) {
     }
 }
 $alan = fn(string $k, string $et, string $v = '', string $tip = 'text') => '<label>' . e($et) . '<input type="' . $tip . '" name="' . $k . '" value="' . e($tip === 'password' ? '' : ($al($k) ?: $v)) . '" ' . ($k === 'db_sifre' ? '' : 'required') . ' autocomplete="off"></label>';
-?><!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurulum</title><link rel="stylesheet" href="../assets/panel.css">
-<body class="giris"><main class="kart genis"><h1>Sunucu kurulumu</h1>
+?><!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DigiBarkodlu Satış - Kurulum</title><link rel="stylesheet" href="../assets/panel.css">
+<body class="giris"><main class="kart genis"><h1>DigiBarkodlu Satış sunucu kurulumu</h1>
 <?php if ($bitti): ?>
 <p class="tamam">Kurulum tamamlandı.</p><p><b>Şimdi sunucudan <code>install</code> klasörünü silin.</b></p><p><a class="dugme" href="../panel/">Panele git</a></p>
 <?php else: ?>

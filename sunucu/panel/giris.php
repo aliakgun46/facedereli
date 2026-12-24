@@ -26,6 +26,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hata = $h->getMessage();
     }
 }
-?><!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yönetim paneli girişi</title><link rel="stylesheet" href="../assets/panel.css">
-<body class="giris"><main class="kart"><h1>Yönetim paneli</h1><?php if ($hata): ?><p class="hata" role="alert"><?= e($hata) ?></p><?php endif ?>
+?><!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DigiBarkodlu Satış - Yönetim paneli girişi</title><link rel="stylesheet" href="../assets/panel.css">
+<body class="giris"><main class="kart"><h1>DigiBarkodlu Satış</h1><p>Yönetim paneli</p><?php if ($hata): ?><p class="hata" role="alert"><?= e($hata) ?></p><?php endif ?>
 <form method="post"><?= csrfAlan() ?><label>Kullanıcı adı<input name="kullanici" required autofocus autocomplete="username"></label><label>Şifre<input type="password" name="sifre" required autocomplete="current-password"></label><button class="dugme">Giriş yap</button></form></main></body></html>

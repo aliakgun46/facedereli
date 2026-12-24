@@ -46,7 +46,7 @@ $goster();
 $icerik = ob_get_clean();
 $mesaj = $_SESSION['mesaj'] ?? '';
 unset($_SESSION['mesaj']);
-?><!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($baslik) ?></title><link rel="stylesheet" href="../assets/panel.css"><script src="../assets/panel.js" defer></script></head><body>
+?><!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($baslik) ?> - DigiBarkodlu Satış</title><link rel="stylesheet" href="../assets/panel.css"><script src="../assets/panel.js" defer></script></head><body>
 <header class="ust"><button id="menuac" aria-label="Menü" aria-expanded="false">☰</button><b><?= e($super ? 'Ana yönetim' : $ben['isletme']) ?></b><span><?= e($ben['ad']) ?></span><form method="post"><?= csrfAlan() ?><button name="is" value="cikis">Çıkış</button></form></header>
 <nav id="menu"><?php foreach ($menu as $k => $ad): ?><a href="?s=<?= e($k) ?>"<?= ($ic[$s] ?? $s) === $k ? ' class="secili" aria-current="page"' : '' ?>><?= e($ad) ?></a><?php endforeach ?></nav>
 <main><h1><?= e($baslik) ?></h1><?php if ($mesaj): ?><p class="tamam" role="status"><?= e($mesaj) ?></p><?php endif ?><?php if ($hata): ?><p class="hata" role="alert"><?= e($hata) ?></p><?php endif ?><?= $icerik ?></main></body></html>

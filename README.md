@@ -1,4 +1,4 @@
-# Barkodlu Satış
+# DigiBarkodlu Satış
 
 Çok işletmeli, çok şubeli barkodlu hızlı satış sistemi.
 

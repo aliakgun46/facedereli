@@ -1,4 +1,4 @@
-# Kurulum
+# DigiBarkodlu Satış - Kurulum
 
 ## 1. Sunucu (bir kez)
 
@@ -20,14 +20,14 @@ Gerekenler: PHP 8.1+, MySQL 5.7+ veya MariaDB 10.3+, **SSL (https)**.
 
 Windows 10 veya 11, 64 bit.
 
-1. `BarkodluSatis-Kurulum-1.0.0.exe` dosyasını çalıştırın. Kod imzalama sertifikası olmadığı için Windows "bilinmeyen yayıncı" uyarısı verir: **Ek bilgi → Yine de çalıştır**.
+1. `DigiBarkodluSatis-Kurulum-1.0.1.exe` dosyasını çalıştırın. Kod imzalama sertifikası olmadığı için Windows "bilinmeyen yayıncı" uyarısı verir: **Ek bilgi → Yine de çalıştır**.
 2. Sunucu adresini ve lisans anahtarını girin, şubeyi seçin.
 3. Kullanıcıyı seçip kasa şifresiyle girin.
 4. **Ayarlar**'dan fiş yazıcısını ve kâğıt genişliğini seçin. Para çekmecesi fiş yazıcısına bağlı olmalıdır.
 
 Sunucu olmadan denemek için açılışta **Sunucusuz dene** seçeneğini kullanın.
 
-Veriler `%APPDATA%\Barkodlu Satis\kasa.db` dosyasındadır. Program her gün açılışta `yedek` klasörüne kopya alır, son 10 kopyayı tutar. Kaldırma işlemi verileri silmez.
+Veriler `%APPDATA%\DigiBarkodlu Satis\kasa.db` dosyasındadır. Program her gün açılışta `yedek` klasörüne kopya alır, son 10 kopyayı tutar. Kaldırma işlemi verileri silmez.
 
 ### Kısayollar
 

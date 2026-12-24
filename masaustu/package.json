@@ -1,9 +1,9 @@
 {
-  "name": "barkodlu-satis",
-  "productName": "Barkodlu Satis",
-  "version": "1.0.0",
+  "name": "digibarkodlu-satis",
+  "productName": "DigiBarkodlu Satis",
+  "version": "1.0.1",
   "description": "Çok şubeli barkodlu hızlı satış programı",
-  "author": "Barkodlu Satis",
+  "author": "DigiBarkodlu Satis",
   "private": true,
   "main": "src/main.js",
   "scripts": {
@@ -39,11 +39,12 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
+      "shortcutName": "DigiBarkodlu Satış",
       "installerLanguages": [
         "tr_TR"
       ],
       "language": "1055",
-      "artifactName": "BarkodluSatis-Kurulum-${version}.${ext}"
+      "artifactName": "DigiBarkodluSatis-Kurulum-${version}.${ext}"
     },
     "electronLanguages": [
       "tr",
