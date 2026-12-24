@@ -1,7 +1,7 @@
 name: Test ve Windows kurulum dosyası
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     tags: ['v*']
   workflow_dispatch:
 permissions:
@@ -17,10 +17,31 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run derle
+      - name: Windows'ta kur, aç ve ekran görüntüsü al
+        shell: pwsh
+        run: |
+          $kur = Get-ChildItem cikti/*Kurulum*.exe | Select-Object -First 1
+          $p = Start-Process $kur.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Kurulum kodu $($p.ExitCode)" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'DigiBarkodlu Satis.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Kurulan program bulunamadı' }
+          Start-Process $exe.FullName
+          Start-Sleep 15
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $g = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($g).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $g.Save("$PWD/cikti/windows-ekran.png")
+          $c = Get-Process 'DigiBarkodlu Satis' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle
+          if (-not $c) { throw 'Program penceresi açılmadı' }
+          Write-Output "Pencere: $($c.MainWindowTitle)"
+          if (-not (Test-Path "$env:APPDATA/DigiBarkodlu Satis/kasa.db")) { throw 'Veritabanı oluşmadı' }
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: kurulum
+          name: DigiBarkodluSatis-Windows
           path: |
             masaustu/cikti/*.exe
             masaustu/cikti/*.blockmap
             masaustu/cikti/latest.yml
+            masaustu/cikti/windows-ekran.png
